@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tribik Auction Survei</title>
+<style>
+  :root {
+    --brand: #b60001;
+    --brand-dark: #8a0001;
+    --ink: #1f1f1f;
+    --muted: #6b6b6b;
+    --line: #e6e6e6;
+    --bg: #f6f4f4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: var(--brand);
+    color: #fff;
+    padding: 34px 20px 46px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 1.6rem; letter-spacing: -.02em; }
+  .hero p { margin: 0; font-size: .92rem; opacity: .9; max-width: 34rem; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 0 20px; }
+  .card {
+    background: #fff;
+    margin: -26px auto 28px;
+    padding: 24px 22px 26px;
+    border-radius: 14px;
+    box-shadow: 0 8px 26px rgba(182, 0, 1, .08);
+  }
+  .meta { font-size: .78rem; color: var(--muted); margin-bottom: 18px; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { padding: 0; margin-bottom: 14px; font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+  .panel { animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .wiz-head { display: flex; flex-direction: column-reverse; gap: 10px; margin-bottom: 18px; }
+  .dots { display: flex; gap: 6px; }
+  .dot { flex: 1; height: 6px; border-radius: 999px; background: var(--line); }
+  .dot.on { background: var(--brand); }
+  .wiz-label { font-size: .75rem; font-weight: 600; color: var(--muted); }
+  .nav { display: flex; gap: 10px; margin-top: 20px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
+  .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: .95rem;
+  }
+  .field input:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+  .field input.invalid { border-color: var(--brand); background: rgba(182, 0, 1, .04); }
+  .hint { font-size: .75rem; color: var(--muted); margin: 6px 0 0; }
+  .field-error { font-size: .78rem; color: var(--brand); margin: 6px 0 0; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .opt:hover { border-color: var(--brand); }
+  .opt:has(input:checked) { border-color: var(--brand); background: rgba(182, 0, 1, .05); }
+  .opt input { accent-color: var(--brand); width: 18px; height: 18px; margin: 0; flex: none; }
+  .opt span { font-size: .95rem; }
+  .opt:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+  #otherText {
+    width: 100%;
+    margin-top: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: .95rem;
+  }
+  #otherText:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+  #otherText.invalid { border-color: var(--brand); background: rgba(182, 0, 1, .04); }
+  .hidden { display: none !important; }
+  button.submit {
+    flex: 1;
+    padding: 15px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--brand);
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.submit:hover:not(:disabled) { background: var(--brand-dark); }
+  button.submit:disabled { opacity: .6; cursor: default; }
+  button.ghost {
+    flex: none;
+    padding: 15px 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.ghost:hover { border-color: var(--brand); color: var(--brand); }
+  .error { color: var(--brand); font-size: .85rem; margin-top: 12px; }
+  .done h2 { overflow-wrap: anywhere; margin: 0 0 8px; font-size: 1.25rem; color: var(--brand); }
+  .done p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+  .done .answer {
+    margin: 18px 0 0;
+    padding: 13px 14px;
+    background: var(--bg);
+    border-radius: 10px;
+    font-size: .9rem;
+  }
+  .done button {
+    margin-top: 18px;
+    padding: 11px 16px;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font: inherit;
+    font-size: .88rem;
+    color: var(--brand);
+    cursor: pointer;
+  }
+  footer { text-align: center; font-size: .75rem; color: var(--muted); padding: 0 20px 30px; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Tribik Auction Survei</h1>
+      <p>Isi data diri sesuai aplikasi Tribik, lalu jawab enam pertanyaan singkat tentang Tribik dan pengalaman Anda memakai aplikasinya. Sekitar 1&ndash;2 menit.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <p class="meta">Survei pelanggan &middot; data hanya dipakai untuk keperluan rekap internal Tribik</p>
+
+      <form id="form" novalidate>
+        <div class="wiz-head">
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <span class="wiz-label" id="wizLabel" aria-live="polite">Langkah 1 dari 7 &middot; Data diri</span>
+        </div>
+
+        <section class="panel" data-panel="1">
+          <fieldset>
+            <legend>Data diri Anda</legend>
+            <div class="field">
+              <label for="nama">Nama <span aria-hidden="true">*</span></label>
+              <input id="nama" name="nama" type="text" maxlength="80" autocomplete="name" required>
+              <p class="hint">Isi sama seperti nama di aplikasi Tribik.</p>
+              <p class="field-error hidden" data-for="nama"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required>
+              <p class="hint">Email yang terdaftar di aplikasi Tribik.</p>
+              <p class="field-error hidden" data-for="email"></p>
+            </div>
+            <div class="field">
+              <label for="telp">Nomor telepon <span aria-hidden="true">*</span></label>
+              <input id="telp" name="telp" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="08xx xxxx xxxx" required>
+              <p class="hint">Nomor yang terdaftar di aplikasi Tribik.</p>
+              <p class="field-error hidden" data-for="telp"></p>
+            </div>
+          </fieldset>
+          <div class="nav">
+            <button class="submit" type="submit">Lanjut ke pertanyaan</button>
+          </div>
+        </section>
+
+        <section class="panel hidden" data-panel="2">
+          <fieldset>
+            <legend>Dari mana Anda mengetahui Tribik?</legend>
+            <label class="opt"><input type="radio" name="sumber" value="Instagram"><span>Instagram</span></label>
+            <label class="opt"><input type="radio" name="sumber" value="TikTok"><span>TikTok</span></label>
+            <label class="opt"><input type="radio" name="sumber" value="Google"><span>Google / pencarian</span></label>
+            <label class="opt"><input type="radio" name="sumber" value="WhatsApp"><span>WhatsApp / grup</span></label>
+            <label class="opt"><input type="radio" name="sumber" value="Teman atau keluarga"><span>Teman atau keluarga</span></label>
+            <label class="opt"><input type="radio" name="sumber" value="Marketplace"><span>Marketplace (Tokopedia / Shopee)</span></label>
+            <label class="opt"><input type="radio" name="sumber" value="Event atau pameran"><span>Event / pameran</span></label>
+            <label class="opt"><input type="radio" name="sumber" value="Lainnya"><span>Lainnya</span></label>
+            <input id="otherText" name="lainnya" class="hidden" type="text" maxlength="120" placeholder="Sebutkan sumbernya (wajib diisi)..." aria-label="Sumber lainnya, wajib diisi">
+            <p class="field-error hidden" data-for="lainnya"></p>
+          </fieldset>
+          <div class="nav">
+            <button class="ghost" type="button" data-back>Kembali</button>
+            <button class="submit" type="submit">Lanjut</button>
+          </div>
+        </section>
+
+        <!-- Pertanyaan pengalaman aplikasi dibuat otomatis dari daftar PERTANYAAN di script. -->
+        <div id="extraPanels"></div>
+
+        <p id="error" class="error hidden" aria-live="polite"></p>
+      </form>
+
+      <div id="done" class="done hidden">
+        <h2 id="thanks">Terima kasih!</h2>
+        <p>Jawaban Anda sudah tercatat dan membantu kami memperbaiki layanan lelang Tribik.</p>
+        <p class="answer" id="echo"></p>
+        <button type="button" id="again">Isi survei lagi</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; <span id="year"></span> Tribik Auction</footer>
+
+<script>
+  // Isi endpoint webhook (Google Apps Script / Formspree / Make) di sini.
+  const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzwUdphw9SgfcTB8jG04gYJsSvWOVy_LtkVqZdPr3_Mg9_DwreciN6ZUuEI3PDbktJERA/exec";
+
+  // Pertanyaan pengalaman aplikasi. "name" adalah nama kolom data yang dikirim ke webhook.
+  const SKALA_MUDAH = ["Sangat Mudah", "Mudah", "Cukup Mudah", "Sulit", "Sangat Sulit"];
+  const PERTANYAAN = [
+    { name: "kemudahan", label: "Kemudahan aplikasi", teks: "Apakah aplikasi Tribik Auction mudah digunakan?", opsi: SKALA_MUDAH },
+    { name: "tampilan", label: "Tampilan aplikasi", teks: "Apakah tampilan aplikasi mudah dipahami dan tidak membingungkan?",
+      opsi: ["Sangat Mudah Dipahami", "Mudah Dipahami", "Cukup Mudah Dipahami", "Sulit Dipahami", "Sangat Sulit Dipahami"] },
+    { name: "menu", label: "Menu dan fitur", teks: "Apakah menu dan fitur aplikasi mudah ditemukan?", opsi: SKALA_MUDAH },
+    { name: "registrasi", label: "Registrasi dan login", teks: "Apakah proses registrasi dan login mudah dilakukan?",
+      opsi: [...SKALA_MUDAH, "Belum Pernah Melakukan Registrasi/Login"] },
+    { name: "pencarian", label: "Pencarian kendaraan", teks: "Apakah proses pencarian kendaraan berjalan dengan mudah?", opsi: SKALA_MUDAH }
+  ];
+  const STEP_NAMES = ["Data diri", "Sumber informasi", ...PERTANYAAN.map(q => q.label)];
+  const TOTAL = STEP_NAMES.length;
+
+  document.getElementById("dots").innerHTML = STEP_NAMES.map((_, i) =>
+    `<span class="dot${i === 0 ? " on" : ""}" data-dot="${i + 1}"></span>`).join("");
+
+  document.getElementById("extraPanels").innerHTML = PERTANYAAN.map((q, i) => `
+    <section class="panel hidden" data-panel="${i + 3}">
+      <fieldset>
+        <legend>${q.teks}</legend>
+        ${q.opsi.map(o => `<label class="opt"><input type="radio" name="${q.name}" value="${o}"><span>${o}</span></label>`).join("")}
+      </fieldset>
+      <div class="nav">
+        <button class="ghost" type="button" data-back>Kembali</button>
+        <button class="submit" type="submit">${i === PERTANYAAN.length - 1 ? "Kirim jawaban" : "Lanjut"}</button>
+      </div>
+    </section>`).join("");
+
+  const form = document.getElementById("form");
+  const done = document.getElementById("done");
+  const errorEl = document.getElementById("error");
+  const otherText = document.getElementById("otherText");
+  const radios = form.querySelectorAll("input[name='sumber']");
+  const identity = { nama: form.nama, email: form.email, telp: form.telp };
+  const panels = form.querySelectorAll(".panel");
+  const dots = form.querySelectorAll(".dot");
+  const wizLabel = document.getElementById("wizLabel");
+  const kirimBtn = form.querySelector(`[data-panel="${TOTAL}"] .submit`);
+  let step = 1;
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showStep(n) {
+    step = n;
+    panels.forEach(p => p.classList.toggle("hidden", Number(p.dataset.panel) !== n));
+    dots.forEach(d => d.classList.toggle("on", Number(d.dataset.dot) <= n));
+    wizLabel.innerHTML = "Langkah " + n + " dari " + TOTAL + " &middot; " + STEP_NAMES[n - 1];
+    errorEl.classList.add("hidden");
+    const panel = form.querySelector(`[data-panel="${n}"]`);
+    (panel.querySelector("input:checked") || panel.querySelector("input")).focus();
+  }
+
+  radios.forEach(r => r.addEventListener("change", () => {
+    const isLainnya = form.sumber.value === "Lainnya";
+    otherText.classList.toggle("hidden", !isLainnya);
+    if (!isLainnya) {
+      otherText.value = "";
+      setFieldError(otherText, "");
+    }
+    errorEl.classList.add("hidden");
+  }));
+
+  form.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => showStep(step - 1)));
+
+  document.getElementById("extraPanels").addEventListener("change", () => errorEl.classList.add("hidden"));
+
+  function setFieldError(input, msg) {
+    const box = form.querySelector(".field-error[data-for='" + input.name + "']");
+    box.textContent = msg || "";
+    box.classList.toggle("hidden", !msg);
+    input.classList.toggle("invalid", !!msg);
+    return !msg;
+  }
+
+  function validateIdentity() {
+    let firstBad = null;
+    const mark = (input, msg) => { if (!setFieldError(input, msg) && !firstBad) firstBad = input; };
+
+    mark(identity.nama, identity.nama.value.trim().length >= 2 ? "" : "Nama minimal 2 huruf.");
+
+    const email = identity.email.value.trim();
+    mark(identity.email, /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email) ? "" : "Format email belum sesuai, contoh: nama@email.com");
+
+    const digits = identity.telp.value.replace(/\D/g, "");
+    mark(identity.telp, digits.length >= 9 && digits.length <= 15 ? "" : "Nomor telepon minimal 9 digit, boleh diawali +62.");
+
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  }
+
+  Object.values(identity).forEach(input => {
+    input.addEventListener("input", () => setFieldError(input, ""));
+  });
+  otherText.addEventListener("input", () => setFieldError(otherText, ""));
+
+  function fail(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.remove("hidden");
+  }
+
+  function answer() {
+    return form.sumber.value === "Lainnya" ? otherText.value.trim() : form.sumber.value;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (step === 1) {
+      if (validateIdentity()) showStep(2);
+      return;
+    }
+
+    const namaSoal = step === 2 ? "sumber" : PERTANYAAN[step - 3].name;
+    if (!form.elements[namaSoal].value) {
+      fail("Pilih salah satu jawaban terlebih dahulu.");
+      return;
+    }
+    if (step === 2 && form.sumber.value === "Lainnya" && !setFieldError(otherText, otherText.value.trim() ? "" : "Sebutkan sumbernya, kolom ini wajib diisi.")) {
+      return;
+    }
+    if (step < TOTAL) {
+      showStep(step + 1);
+      return;
+    }
+
+    const payload = {
+      nama: identity.nama.value.trim(),
+      email: identity.email.value.trim().toLowerCase(),
+      telp: identity.telp.value.trim(),
+      sumber: answer(),
+      ...Object.fromEntries(PERTANYAAN.map(q => [q.name, form.elements[q.name].value])),
+      ts: new Date().toISOString(),
+      halaman: document.referrer || "langsung"
+    };
+    kirimBtn.disabled = true;
+    kirimBtn.textContent = "Mengirim...";
+
+    if (WEBHOOK_URL) {
+      // Berhenti menunggu setelah 30 detik supaya tombol tidak macet di "Mengirim...".
+      const batas = new AbortController();
+      const timer = setTimeout(() => batas.abort(), 30000);
+      try {
+        // text/plain menghindari preflight CORS yang tidak didukung Apps Script.
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          signal: batas.signal
+        });
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json().catch(() => ({}));
+        if (data.status !== "ok") throw new Error(data.message || "Respons tidak dikenal.");
+      } catch (err) {
+        kirimBtn.disabled = false;
+        kirimBtn.textContent = "Kirim jawaban";
+        console.error("Survei gagal terkirim:", err);
+        fail(err.name === "AbortError"
+          ? "Server terlalu lama merespons. Silakan coba lagi beberapa saat lagi."
+          : "Pengiriman gagal. Periksa koneksi, lalu coba lagi.");
+        return;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    // Cadangan lokal. Beberapa browser/pratinjau memblokirnya; jangan sampai menahan layar Terima kasih.
+    try {
+      localStorage.setItem("tribik-survei-" + payload.ts, JSON.stringify(payload));
+    } catch (err) {
+      console.warn("Cadangan lokal tidak tersimpan:", err);
+    }
+
+    document.getElementById("thanks").textContent = "Terima kasih, " + payload.nama + "!";
+    document.getElementById("echo").textContent = payload.nama + " · " + payload.sumber;
+    form.classList.add("hidden");
+    done.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("again").addEventListener("click", () => {
+    form.reset();
+    otherText.classList.add("hidden");
+    otherText.value = "";
+    Object.values(identity).forEach(input => setFieldError(input, ""));
+    setFieldError(otherText, "");
+    kirimBtn.disabled = false;
+    kirimBtn.textContent = "Kirim jawaban";
+    done.classList.add("hidden");
+    form.classList.remove("hidden");
+    showStep(1);
+  });
+</script>
+</body>
+</html>
